@@ -98,6 +98,10 @@ Stop the loop when ANY holds:
 ## Overnight & parallel
 
 - Headless round: `claude -p '/ronda "<objective>" --eval "<cmd>" --max-iterations 12' --permission-mode acceptEdits`
+- **Headless rounds run EVERYTHING in the foreground.** In a `-p` session, ending your turn
+  ends the process — a backgrounded eval or worker whose "completion notification will
+  re-invoke me" kills the round instead. Foreground Bash for evals, and wait for each worker
+  before proceeding; never stand by for a notification.
 - Parallel patrols on one repo: separate worktrees, one round each. Never two rounds in the
   same working directory.
 - Headless rounds auto-approve tool use — only for repos where that's acceptable; never
